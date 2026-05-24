@@ -1,0 +1,13 @@
+data/
+venv/
+runs/
+
+*.pt
+*.pth
+*.onnx
+
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/
+.env

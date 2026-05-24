@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Safety Inspector — Tactical HUD</title>
+  <meta name="description" content="Real-time safety hazard detection tactical surveillance dashboard." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="hud-root">
+
+    <!-- ═══════════════════ HEADER ═══════════════════ -->
+    <header class="hud-header">
+      <div class="header-left">
+        <div class="logo">
+          <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="12,2 22,8 22,16 12,22 2,16 2,8" stroke="currentColor" stroke-width="1.5" fill="none"/>
+            <circle cx="12" cy="12" r="3" fill="currentColor"/>
+          </svg>
+          <span class="logo-text">SMART SAFETY INSPECTOR</span>
+        </div>
+        <div class="header-subtitle">TACTICAL SURVEILLANCE SYSTEM v2.0</div>
+      </div>
+      <div class="header-center">
+        <div class="live-clock" id="liveClock">--:--:--</div>
+        <div class="live-date" id="liveDate">--- --, ----</div>
+      </div>
+      <div class="header-right">
+        <div class="sys-status" id="systemStatus">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusLabel">SYSTEM ONLINE</span>
+        </div>
+        <div class="header-metrics">
+          <span class="hmetric" id="headerFps">-- FPS</span>
+          <span class="hmetric-sep">|</span>
+          <span class="hmetric" id="headerDetections">0 DETECTED</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ═══════════════════ MAIN ═══════════════════ -->
+    <main class="hud-main">
+
+      <!-- CAMERA SECTION -->
+      <section class="feed-section">
+        <!-- Camera grid — cards injected dynamically by app.js -->
+        <div class="feed-grid" id="feedGrid"></div>
+        <!-- Mission alert popups rendered here -->
+        <div class="alert-overlay" id="alertOverlay" aria-live="assertive"></div>
+      </section>
+
+      <!-- SIDE PANEL -->
+      <aside class="side-panel">
+
+        <!-- THREAT ASSESSMENT -->
+        <div class="panel threat-panel">
+          <div class="panel-header">
+            <span class="panel-title">THREAT ASSESSMENT</span>
+            <span class="panel-badge" id="threatCount">0</span>
+          </div>
+          <div class="panel-body">
+            <div class="risk-section">
+              <div class="risk-label risk-critical">● CRITICAL</div>
+              <div class="risk-items" id="criticalItems">
+                <div class="risk-empty">No active threats</div>
+              </div>
+            </div>
+            <div class="risk-section">
+              <div class="risk-label risk-medium">◆ MEDIUM</div>
+              <div class="risk-items" id="mediumItems">
+                <div class="risk-empty">No warnings</div>
+              </div>
+            </div>
+            <div class="risk-section">
+              <div class="risk-label risk-low">▪ LOW / CLEAR</div>
+              <div class="risk-items" id="lowItems">
+                <div class="risk-empty">No detections</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RADAR -->
+        <div class="panel radar-panel">
+          <div class="panel-header">
+            <span class="panel-title">ZONE RADAR</span>
+            <span class="radar-zone-label" id="radarZone">ZONE-A</span>
+          </div>
+          <div class="panel-body radar-body">
+            <canvas id="radarCanvas" width="240" height="240"></canvas>
+            <div class="radar-meta">
+              <span id="radarSigs">0 signatures</span>
+              <span class="radar-sep">|</span>
+              <span id="radarSweep">SCANNING</span>
+            </div>
+          </div>
+        </div>
+
+      </aside>
+    </main>
+
+    <!-- ═══════════════════ FOOTER ═══════════════════ -->
+    <footer class="hud-footer">
+      <div class="footer-left">
+        <span class="footer-item">
+          <span class="status-dot small" id="feedStatusDot"></span>
+          <span id="feedStatusLabel">FEED-01: ACTIVE</span>
+        </span>
+      </div>
+      <div class="footer-center">
+        <span id="footerMission">◈ MISSION: ROUTINE SURVEILLANCE</span>
+      </div>
+      <div class="footer-right">
+        <span class="footer-item">ALERTS TODAY: <strong id="totalAlerts">0</strong></span>
+        <span class="footer-sep">|</span>
+        <span class="footer-item" id="footerUptime">UPTIME: 00:00:00</span>
+      </div>
+    </footer>
+
+  </div><!-- /.hud-root -->
+
+  <script src="js/mock-data.js?v=12"></script>
+  <script src="js/radar.js?v=12"></script>
+  <script src="js/app.js?v=12"></script>
+</body>
+</html>
