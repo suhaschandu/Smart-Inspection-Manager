@@ -30,6 +30,8 @@ The **Smart Safety Inspector** is a high-performance computer vision solution de
 
 ---
 
+*   Make sure the training is run atleast once since the trained model weights are not available in this repo
+
 ## 📦 Quick Start
 
 ### 1. Setup Environment
