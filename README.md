@@ -60,5 +60,5 @@ python src/api/main.py --mode camera --source 0
 *   `models/`: Pre-trained YOLO weights.
 
 ---
-**Developed by tharunkm78**  
+**Developed by Sitaram suhas chandu, Amrutha Kakumani, Tharun kumar molapally**  
 *Hardening Workplace Safety on Windows Edge.*
